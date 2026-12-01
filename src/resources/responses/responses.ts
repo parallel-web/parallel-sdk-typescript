@@ -314,8 +314,8 @@ export namespace ResponseResult {
 
   /**
    * One tool call the `parallel` model made on an MCP server: a server from the
-   * request's `mcp` tools, or a partner enabled via `data_sources`. `arguments` is
-   * the JSON-encoded input; `output` is the text the tool returned, or `error` the
+   * request's `mcp` tools, or a data partner the request enabled. `arguments` is the
+   * JSON-encoded input; `output` is the text the tool returned, or `error` the
    * failure when the call did not succeed.
    */
   export interface ResponseMcpCall {
@@ -627,14 +627,14 @@ export namespace ResponseResult {
      */
     export interface Filters {
       /**
-       * Only sources on these domains (and their subdomains) are used. Maps to
-       * `source_policy.include_domains`.
+       * Only sources matching these entries are used. Maps to
+       * `source_policy.include_domains` and follows its rules.
        */
       allowed_domains?: Array<string> | null;
 
       /**
-       * Sources on these domains (and their subdomains) are excluded, also inside
-       * `allowed_domains`. Maps to `source_policy.exclude_domains`.
+       * Sources matching these entries are excluded, also inside `allowed_domains`. Maps
+       * to `source_policy.exclude_domains` and follows its rules.
        */
       blocked_domains?: Array<string> | null;
     }
@@ -672,7 +672,7 @@ export namespace ResponseResult {
 
     /**
      * Name for this server. Appears as `server_label` on its `mcp_call` items and must
-     * not collide with a `data_sources` partner name.
+     * not collide with an enabled data partner's name.
      */
     server_label: string;
 
@@ -927,8 +927,8 @@ export namespace ResponseStreamEvent {
 
     /**
      * One tool call the `parallel` model made on an MCP server: a server from the
-     * request's `mcp` tools, or a partner enabled via `data_sources`. `arguments` is
-     * the JSON-encoded input; `output` is the text the tool returned, or `error` the
+     * request's `mcp` tools, or a data partner the request enabled. `arguments` is the
+     * JSON-encoded input; `output` is the text the tool returned, or `error` the
      * failure when the call did not succeed.
      */
     export interface ResponseMcpCall {
@@ -1605,8 +1605,8 @@ export namespace ResponseStreamEvent {
 
     /**
      * One tool call the `parallel` model made on an MCP server: a server from the
-     * request's `mcp` tools, or a partner enabled via `data_sources`. `arguments` is
-     * the JSON-encoded input; `output` is the text the tool returned, or `error` the
+     * request's `mcp` tools, or a data partner the request enabled. `arguments` is the
+     * JSON-encoded input; `output` is the text the tool returned, or `error` the
      * failure when the call did not succeed.
      */
     export interface ResponseMcpCall {
@@ -2027,14 +2027,14 @@ export namespace ResponseCreateParams {
      */
     export interface Filters {
       /**
-       * Only sources on these domains (and their subdomains) are used. Maps to
-       * `source_policy.include_domains`.
+       * Only sources matching these entries are used. Maps to
+       * `source_policy.include_domains` and follows its rules.
        */
       allowed_domains?: Array<string> | null;
 
       /**
-       * Sources on these domains (and their subdomains) are excluded, also inside
-       * `allowed_domains`. Maps to `source_policy.exclude_domains`.
+       * Sources matching these entries are excluded, also inside `allowed_domains`. Maps
+       * to `source_policy.exclude_domains` and follows its rules.
        */
       blocked_domains?: Array<string> | null;
     }
@@ -2072,7 +2072,7 @@ export namespace ResponseCreateParams {
 
     /**
      * Name for this server. Appears as `server_label` on its `mcp_call` items and must
-     * not collide with a `data_sources` partner name.
+     * not collide with an enabled data partner's name.
      */
     server_label: string;
 

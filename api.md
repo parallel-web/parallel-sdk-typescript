@@ -30,6 +30,19 @@ Types:
 
 # [Responses](src/resources/responses/api.md)
 
+# Decisions
+
+Types:
+
+- <code><a href="./src/resources/decisions.ts">AdvancedDecisionSettings</a></code>
+- <code><a href="./src/resources/decisions.ts">DecisionRequest</a></code>
+- <code><a href="./src/resources/decisions.ts">DecisionResponse</a></code>
+- <code><a href="./src/resources/decisions.ts">DecisionState</a></code>
+
+Methods:
+
+- <code title="post /v1/decisions">client.decisions.<a href="./src/resources/decisions.ts">create</a>({ ...params }) -> DecisionResponse</code>
+
 # TaskRun
 
 Types:

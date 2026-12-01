@@ -3,6 +3,14 @@
 export * from './shared';
 export { Beta } from './beta/beta';
 export {
+  Decisions,
+  type AdvancedDecisionSettings,
+  type DecisionRequest,
+  type DecisionResponse,
+  type DecisionState,
+  type DecisionCreateParams,
+} from './decisions';
+export {
   MonitorResource,
   type AdvancedMonitorSettings,
   type CreateMonitorRequest,

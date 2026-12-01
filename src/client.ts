@@ -34,6 +34,14 @@ import {
 } from './resources/top-level';
 import { APIPromise } from './core/api-promise';
 import {
+  AdvancedDecisionSettings,
+  DecisionCreateParams,
+  DecisionRequest,
+  DecisionResponse,
+  DecisionState,
+  Decisions,
+} from './resources/decisions';
+import {
   AdvancedMonitorSettings,
   CreateMonitorRequest,
   Monitor,
@@ -857,6 +865,10 @@ export class Parallel {
    */
   responses: API.Responses = new API.Responses(this);
   /**
+   * Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+   */
+  decisions: API.Decisions = new API.Decisions(this);
+  /**
    * The Task API executes web research and extraction tasks. Clients submit a natural-language objective with an optional input schema; the service plans retrieval, fetches relevant URLs, and returns outputs that conform to a provided or inferred JSON schema. Supports deep research style queries and can return rich structured JSON outputs. Processors trade-off between cost, latency, and quality. Each processor supports calibrated confidences.
    * - Output metadata: citations, excerpts, reasoning, and confidence per field
    *
@@ -892,6 +904,7 @@ export class Parallel {
 }
 
 Parallel.Responses = Responses;
+Parallel.Decisions = Decisions;
 Parallel.MonitorResource = MonitorResource;
 Parallel.Beta = Beta;
 
@@ -915,6 +928,15 @@ export declare namespace Parallel {
   };
 
   export { Responses as Responses };
+
+  export {
+    Decisions as Decisions,
+    type AdvancedDecisionSettings as AdvancedDecisionSettings,
+    type DecisionRequest as DecisionRequest,
+    type DecisionResponse as DecisionResponse,
+    type DecisionState as DecisionState,
+    type DecisionCreateParams as DecisionCreateParams,
+  };
 
   export {
     type TaskRun as TaskRun,
