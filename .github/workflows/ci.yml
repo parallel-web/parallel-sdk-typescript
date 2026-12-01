@@ -29,7 +29,13 @@ jobs:
           node-version: '24'
 
       - name: Bootstrap
-        run: ./scripts/bootstrap
+        run: |
+          for attempt in 1 2 3; do
+            if ./scripts/bootstrap; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Bootstrap failed (attempt $attempt/3); retrying in 5 seconds."
+            sleep 5
+          done
 
       - name: Check types
         run: ./scripts/lint
@@ -50,7 +56,13 @@ jobs:
           node-version: '24'
 
       - name: Bootstrap
-        run: ./scripts/bootstrap
+        run: |
+          for attempt in 1 2 3; do
+            if ./scripts/bootstrap; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Bootstrap failed (attempt $attempt/3); retrying in 5 seconds."
+            sleep 5
+          done
 
       - name: Check build
         run: ./scripts/build
@@ -68,7 +80,13 @@ jobs:
           node-version: '24'
 
       - name: Bootstrap
-        run: ./scripts/bootstrap
+        run: |
+          for attempt in 1 2 3; do
+            if ./scripts/bootstrap; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Bootstrap failed (attempt $attempt/3); retrying in 5 seconds."
+            sleep 5
+          done
 
       - name: Run tests
         run: ./scripts/test

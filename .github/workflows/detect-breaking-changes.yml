@@ -26,7 +26,12 @@ jobs:
           node-version: '24'
       - name: Install dependencies
         run: |
-          yarn install
+          for attempt in 1 2 3; do
+            if yarn install; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Yarn installation failed (attempt $attempt/3); retrying in 5 seconds."
+            sleep 5
+          done
 
       - name: Detect breaking changes
         run: |
