@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+
+### Features
+
+* add typed decisions.create ([9a7b335](https://github.com/parallel-web/parallel-sdk-typescript/commit/9a7b335f30bbb0c14186072c065472e3fa0219d5))
+* add typed decisions.create ([e14e53b](https://github.com/parallel-web/parallel-sdk-typescript/commit/e14e53bb17362f61ef66ed988cf8ee116c7d3c1a))
+
 ## [1.5.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.4.0...v1.5.0) (2026-11-24)
 
 
