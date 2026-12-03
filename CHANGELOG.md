@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.7.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.6.0...v1.7.0) (2026-12-03)
+
+
+### Features
+
+* add flights, hotels, images, places, and shopping search APIs ([99b0391](https://github.com/parallel-web/parallel-sdk-typescript/commit/99b03918ec0f49614d59ab32713ee1f18e526372))
+
+
+### Bug Fixes
+
+* **ci:** retry dependency downloads ([01cbbed](https://github.com/parallel-web/parallel-sdk-typescript/commit/01cbbeda5445dbcbda4d30193bd7967c6eaddcd0))
+
+
+### Chores
+
+* **ci:** retry yarn install on transient download failures ([130842f](https://github.com/parallel-web/parallel-sdk-typescript/commit/130842f448f898e8c20a3a50c3fc72af8e1b9d8c))
+
 ## [1.6.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.5.0...v1.6.0) (2026-12-01)
 
 
