@@ -42,6 +42,34 @@ import {
   Decisions,
 } from './resources/decisions';
 import {
+  AdvancedFlightSearchSettings,
+  FlightLayoverResult,
+  FlightLegResult,
+  FlightSearchParams,
+  FlightSearchRequest,
+  FlightSearchResponse,
+  FlightSearchResult,
+  FlightSegmentResult,
+  Flights,
+  HourWindow,
+} from './resources/flights';
+import {
+  HotelOffer,
+  HotelSearchParams,
+  HotelSearchRequest,
+  HotelSearchResponse,
+  HotelSearchResult,
+  Hotels,
+} from './resources/hotels';
+import {
+  AdvancedImageSearchSettings,
+  ImageSearchParams,
+  ImageSearchRequest,
+  ImageSearchResponse,
+  ImageSearchResult,
+  Images,
+} from './resources/images';
+import {
   AdvancedMonitorSettings,
   CreateMonitorRequest,
   Monitor,
@@ -65,6 +93,24 @@ import {
   UpdateMonitorEventStreamSettings,
   UpdateMonitorRequest,
 } from './resources/monitor';
+import {
+  HourInterval,
+  PlaceSearchParams,
+  PlaceSearchRequest,
+  PlaceSearchResponse,
+  PlaceSearchResult,
+  Places,
+  WeeklyHours,
+} from './resources/places';
+import {
+  AdvancedProductSearchSettings,
+  ProductOffer,
+  ProductSearchRequest,
+  ProductSearchResponse,
+  ProductSearchResult,
+  Shopping,
+  ShoppingSearchParams,
+} from './resources/shopping';
 import {
   TaskGroup,
   TaskGroupAddRunsParams,
@@ -869,6 +915,51 @@ export class Parallel {
    */
   decisions: API.Decisions = new API.Decisions(this);
   /**
+   * Images, Places, Shopping, Hotels and Flights return typed results for one kind of content.
+   * - The Images API returns ranked images from the web. Inputs are keyword queries and an optional natural-language objective. `fast`: lowest latency and cost. `advanced` (default): slower, with higher-quality results. Result: title, direct image URL, source page URL, and dimensions.
+   * - The Places API finds places such as restaurants, shops and attractions near a location. Inputs are a query, and a location name or coordinates. `fast`: lowest latency, with fewer results. `advanced` (default): slower, with more complete results. Result: name, website, address, phone, coordinates, rating tier, price level, and opening hours.
+   * - The Shopping API finds products for sale at online stores. Inputs are keyword queries, an optional natural-language objective, and optional price and condition filters. Result: title, store page URL, merchant, price, rating, availability, and other stores' offers.
+   * - The Hotels API finds hotels and vacation rentals with live prices. Inputs are a location, check-in and check-out dates, and guests, with optional price, rating and star class filters. Result: name, website or booking page, address, coordinates, star class, rating tier, nightly and total price, and each seller's offer.
+   * - The Flights API finds itineraries with live fares. Inputs are origin and destination airports, travel dates, and passengers, with optional cabin, stop, price, airline and time filters. Result: total price, a booking link, and each leg's flights, times, stops and layovers.
+   */
+  flights: API.Flights = new API.Flights(this);
+  /**
+   * Images, Places, Shopping, Hotels and Flights return typed results for one kind of content.
+   * - The Images API returns ranked images from the web. Inputs are keyword queries and an optional natural-language objective. `fast`: lowest latency and cost. `advanced` (default): slower, with higher-quality results. Result: title, direct image URL, source page URL, and dimensions.
+   * - The Places API finds places such as restaurants, shops and attractions near a location. Inputs are a query, and a location name or coordinates. `fast`: lowest latency, with fewer results. `advanced` (default): slower, with more complete results. Result: name, website, address, phone, coordinates, rating tier, price level, and opening hours.
+   * - The Shopping API finds products for sale at online stores. Inputs are keyword queries, an optional natural-language objective, and optional price and condition filters. Result: title, store page URL, merchant, price, rating, availability, and other stores' offers.
+   * - The Hotels API finds hotels and vacation rentals with live prices. Inputs are a location, check-in and check-out dates, and guests, with optional price, rating and star class filters. Result: name, website or booking page, address, coordinates, star class, rating tier, nightly and total price, and each seller's offer.
+   * - The Flights API finds itineraries with live fares. Inputs are origin and destination airports, travel dates, and passengers, with optional cabin, stop, price, airline and time filters. Result: total price, a booking link, and each leg's flights, times, stops and layovers.
+   */
+  hotels: API.Hotels = new API.Hotels(this);
+  /**
+   * Images, Places, Shopping, Hotels and Flights return typed results for one kind of content.
+   * - The Images API returns ranked images from the web. Inputs are keyword queries and an optional natural-language objective. `fast`: lowest latency and cost. `advanced` (default): slower, with higher-quality results. Result: title, direct image URL, source page URL, and dimensions.
+   * - The Places API finds places such as restaurants, shops and attractions near a location. Inputs are a query, and a location name or coordinates. `fast`: lowest latency, with fewer results. `advanced` (default): slower, with more complete results. Result: name, website, address, phone, coordinates, rating tier, price level, and opening hours.
+   * - The Shopping API finds products for sale at online stores. Inputs are keyword queries, an optional natural-language objective, and optional price and condition filters. Result: title, store page URL, merchant, price, rating, availability, and other stores' offers.
+   * - The Hotels API finds hotels and vacation rentals with live prices. Inputs are a location, check-in and check-out dates, and guests, with optional price, rating and star class filters. Result: name, website or booking page, address, coordinates, star class, rating tier, nightly and total price, and each seller's offer.
+   * - The Flights API finds itineraries with live fares. Inputs are origin and destination airports, travel dates, and passengers, with optional cabin, stop, price, airline and time filters. Result: total price, a booking link, and each leg's flights, times, stops and layovers.
+   */
+  images: API.Images = new API.Images(this);
+  /**
+   * Images, Places, Shopping, Hotels and Flights return typed results for one kind of content.
+   * - The Images API returns ranked images from the web. Inputs are keyword queries and an optional natural-language objective. `fast`: lowest latency and cost. `advanced` (default): slower, with higher-quality results. Result: title, direct image URL, source page URL, and dimensions.
+   * - The Places API finds places such as restaurants, shops and attractions near a location. Inputs are a query, and a location name or coordinates. `fast`: lowest latency, with fewer results. `advanced` (default): slower, with more complete results. Result: name, website, address, phone, coordinates, rating tier, price level, and opening hours.
+   * - The Shopping API finds products for sale at online stores. Inputs are keyword queries, an optional natural-language objective, and optional price and condition filters. Result: title, store page URL, merchant, price, rating, availability, and other stores' offers.
+   * - The Hotels API finds hotels and vacation rentals with live prices. Inputs are a location, check-in and check-out dates, and guests, with optional price, rating and star class filters. Result: name, website or booking page, address, coordinates, star class, rating tier, nightly and total price, and each seller's offer.
+   * - The Flights API finds itineraries with live fares. Inputs are origin and destination airports, travel dates, and passengers, with optional cabin, stop, price, airline and time filters. Result: total price, a booking link, and each leg's flights, times, stops and layovers.
+   */
+  places: API.Places = new API.Places(this);
+  /**
+   * Images, Places, Shopping, Hotels and Flights return typed results for one kind of content.
+   * - The Images API returns ranked images from the web. Inputs are keyword queries and an optional natural-language objective. `fast`: lowest latency and cost. `advanced` (default): slower, with higher-quality results. Result: title, direct image URL, source page URL, and dimensions.
+   * - The Places API finds places such as restaurants, shops and attractions near a location. Inputs are a query, and a location name or coordinates. `fast`: lowest latency, with fewer results. `advanced` (default): slower, with more complete results. Result: name, website, address, phone, coordinates, rating tier, price level, and opening hours.
+   * - The Shopping API finds products for sale at online stores. Inputs are keyword queries, an optional natural-language objective, and optional price and condition filters. Result: title, store page URL, merchant, price, rating, availability, and other stores' offers.
+   * - The Hotels API finds hotels and vacation rentals with live prices. Inputs are a location, check-in and check-out dates, and guests, with optional price, rating and star class filters. Result: name, website or booking page, address, coordinates, star class, rating tier, nightly and total price, and each seller's offer.
+   * - The Flights API finds itineraries with live fares. Inputs are origin and destination airports, travel dates, and passengers, with optional cabin, stop, price, airline and time filters. Result: total price, a booking link, and each leg's flights, times, stops and layovers.
+   */
+  shopping: API.Shopping = new API.Shopping(this);
+  /**
    * The Task API executes web research and extraction tasks. Clients submit a natural-language objective with an optional input schema; the service plans retrieval, fetches relevant URLs, and returns outputs that conform to a provided or inferred JSON schema. Supports deep research style queries and can return rich structured JSON outputs. Processors trade-off between cost, latency, and quality. Each processor supports calibrated confidences.
    * - Output metadata: citations, excerpts, reasoning, and confidence per field
    *
@@ -905,6 +996,11 @@ export class Parallel {
 
 Parallel.Responses = Responses;
 Parallel.Decisions = Decisions;
+Parallel.Flights = Flights;
+Parallel.Hotels = Hotels;
+Parallel.Images = Images;
+Parallel.Places = Places;
+Parallel.Shopping = Shopping;
 Parallel.MonitorResource = MonitorResource;
 Parallel.Beta = Beta;
 
@@ -936,6 +1032,57 @@ export declare namespace Parallel {
     type DecisionResponse as DecisionResponse,
     type DecisionState as DecisionState,
     type DecisionCreateParams as DecisionCreateParams,
+  };
+
+  export {
+    Flights as Flights,
+    type AdvancedFlightSearchSettings as AdvancedFlightSearchSettings,
+    type FlightLayoverResult as FlightLayoverResult,
+    type FlightLegResult as FlightLegResult,
+    type FlightSearchRequest as FlightSearchRequest,
+    type FlightSearchResponse as FlightSearchResponse,
+    type FlightSearchResult as FlightSearchResult,
+    type FlightSegmentResult as FlightSegmentResult,
+    type HourWindow as HourWindow,
+    type FlightSearchParams as FlightSearchParams,
+  };
+
+  export {
+    Hotels as Hotels,
+    type HotelOffer as HotelOffer,
+    type HotelSearchRequest as HotelSearchRequest,
+    type HotelSearchResponse as HotelSearchResponse,
+    type HotelSearchResult as HotelSearchResult,
+    type HotelSearchParams as HotelSearchParams,
+  };
+
+  export {
+    Images as Images,
+    type AdvancedImageSearchSettings as AdvancedImageSearchSettings,
+    type ImageSearchRequest as ImageSearchRequest,
+    type ImageSearchResponse as ImageSearchResponse,
+    type ImageSearchResult as ImageSearchResult,
+    type ImageSearchParams as ImageSearchParams,
+  };
+
+  export {
+    Places as Places,
+    type HourInterval as HourInterval,
+    type PlaceSearchRequest as PlaceSearchRequest,
+    type PlaceSearchResponse as PlaceSearchResponse,
+    type PlaceSearchResult as PlaceSearchResult,
+    type WeeklyHours as WeeklyHours,
+    type PlaceSearchParams as PlaceSearchParams,
+  };
+
+  export {
+    Shopping as Shopping,
+    type AdvancedProductSearchSettings as AdvancedProductSearchSettings,
+    type ProductOffer as ProductOffer,
+    type ProductSearchRequest as ProductSearchRequest,
+    type ProductSearchResponse as ProductSearchResponse,
+    type ProductSearchResult as ProductSearchResult,
+    type ShoppingSearchParams as ShoppingSearchParams,
   };
 
   export {
@@ -1005,6 +1152,7 @@ export declare namespace Parallel {
 
   export { Beta as Beta };
 
+  export type AdvancedVerticalSearchSettings = API.AdvancedVerticalSearchSettings;
   export type ErrorObject = API.ErrorObject;
   export type ErrorResponse = API.ErrorResponse;
   export type SourcePolicy = API.SourcePolicy;

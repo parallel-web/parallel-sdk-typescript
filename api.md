@@ -23,6 +23,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/shared.ts">AdvancedVerticalSearchSettings</a></code>
 - <code><a href="./src/resources/shared.ts">ErrorObject</a></code>
 - <code><a href="./src/resources/shared.ts">ErrorResponse</a></code>
 - <code><a href="./src/resources/shared.ts">SourcePolicy</a></code>
@@ -42,6 +43,77 @@ Types:
 Methods:
 
 - <code title="post /v1/decisions">client.decisions.<a href="./src/resources/decisions.ts">create</a>({ ...params }) -> DecisionResponse</code>
+
+# Flights
+
+Types:
+
+- <code><a href="./src/resources/flights.ts">AdvancedFlightSearchSettings</a></code>
+- <code><a href="./src/resources/flights.ts">FlightLayoverResult</a></code>
+- <code><a href="./src/resources/flights.ts">FlightLegResult</a></code>
+- <code><a href="./src/resources/flights.ts">FlightSearchRequest</a></code>
+- <code><a href="./src/resources/flights.ts">FlightSearchResponse</a></code>
+- <code><a href="./src/resources/flights.ts">FlightSearchResult</a></code>
+- <code><a href="./src/resources/flights.ts">FlightSegmentResult</a></code>
+- <code><a href="./src/resources/flights.ts">HourWindow</a></code>
+
+Methods:
+
+- <code title="post /v1/flights/search">client.flights.<a href="./src/resources/flights.ts">search</a>({ ...params }) -> FlightSearchResponse</code>
+
+# Hotels
+
+Types:
+
+- <code><a href="./src/resources/hotels.ts">HotelOffer</a></code>
+- <code><a href="./src/resources/hotels.ts">HotelSearchRequest</a></code>
+- <code><a href="./src/resources/hotels.ts">HotelSearchResponse</a></code>
+- <code><a href="./src/resources/hotels.ts">HotelSearchResult</a></code>
+
+Methods:
+
+- <code title="post /v1/hotels/search">client.hotels.<a href="./src/resources/hotels.ts">search</a>({ ...params }) -> HotelSearchResponse</code>
+
+# Images
+
+Types:
+
+- <code><a href="./src/resources/images.ts">AdvancedImageSearchSettings</a></code>
+- <code><a href="./src/resources/images.ts">ImageSearchRequest</a></code>
+- <code><a href="./src/resources/images.ts">ImageSearchResponse</a></code>
+- <code><a href="./src/resources/images.ts">ImageSearchResult</a></code>
+
+Methods:
+
+- <code title="post /v1/images/search">client.images.<a href="./src/resources/images.ts">search</a>({ ...params }) -> ImageSearchResponse</code>
+
+# Places
+
+Types:
+
+- <code><a href="./src/resources/places.ts">HourInterval</a></code>
+- <code><a href="./src/resources/places.ts">PlaceSearchRequest</a></code>
+- <code><a href="./src/resources/places.ts">PlaceSearchResponse</a></code>
+- <code><a href="./src/resources/places.ts">PlaceSearchResult</a></code>
+- <code><a href="./src/resources/places.ts">WeeklyHours</a></code>
+
+Methods:
+
+- <code title="post /v1/places/search">client.places.<a href="./src/resources/places.ts">search</a>({ ...params }) -> PlaceSearchResponse</code>
+
+# Shopping
+
+Types:
+
+- <code><a href="./src/resources/shopping.ts">AdvancedProductSearchSettings</a></code>
+- <code><a href="./src/resources/shopping.ts">ProductOffer</a></code>
+- <code><a href="./src/resources/shopping.ts">ProductSearchRequest</a></code>
+- <code><a href="./src/resources/shopping.ts">ProductSearchResponse</a></code>
+- <code><a href="./src/resources/shopping.ts">ProductSearchResult</a></code>
+
+Methods:
+
+- <code title="post /v1/shopping/search">client.shopping.<a href="./src/resources/shopping.ts">search</a>({ ...params }) -> ProductSearchResponse</code>
 
 # TaskRun
 

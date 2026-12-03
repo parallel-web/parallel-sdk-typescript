@@ -11,6 +11,34 @@ export {
   type DecisionCreateParams,
 } from './decisions';
 export {
+  Flights,
+  type AdvancedFlightSearchSettings,
+  type FlightLayoverResult,
+  type FlightLegResult,
+  type FlightSearchRequest,
+  type FlightSearchResponse,
+  type FlightSearchResult,
+  type FlightSegmentResult,
+  type HourWindow,
+  type FlightSearchParams,
+} from './flights';
+export {
+  Hotels,
+  type HotelOffer,
+  type HotelSearchRequest,
+  type HotelSearchResponse,
+  type HotelSearchResult,
+  type HotelSearchParams,
+} from './hotels';
+export {
+  Images,
+  type AdvancedImageSearchSettings,
+  type ImageSearchRequest,
+  type ImageSearchResponse,
+  type ImageSearchResult,
+  type ImageSearchParams,
+} from './images';
+export {
   MonitorResource,
   type AdvancedMonitorSettings,
   type CreateMonitorRequest,
@@ -34,7 +62,25 @@ export {
   type MonitorListParams,
   type MonitorEventsParams,
 } from './monitor';
+export {
+  Places,
+  type HourInterval,
+  type PlaceSearchRequest,
+  type PlaceSearchResponse,
+  type PlaceSearchResult,
+  type WeeklyHours,
+  type PlaceSearchParams,
+} from './places';
 export { Responses } from './responses';
+export {
+  Shopping,
+  type AdvancedProductSearchSettings,
+  type ProductOffer,
+  type ProductSearchRequest,
+  type ProductSearchResponse,
+  type ProductSearchResult,
+  type ShoppingSearchParams,
+} from './shopping';
 export {
   TaskGroup,
   type TaskGroupRunResponse,

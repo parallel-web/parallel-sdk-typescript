@@ -10,6 +10,11 @@ TEST_PATHS=(
 	tests/api-resources/top-level.test.ts
 	tests/api-resources/responses.test.ts
 	tests/api-resources/decisions.test.ts
+	tests/api-resources/flights.test.ts
+	tests/api-resources/hotels.test.ts
+	tests/api-resources/images.test.ts
+	tests/api-resources/places.test.ts
+	tests/api-resources/shopping.test.ts
 	tests/api-resources/task-run.test.ts
 	tests/api-resources/task-group.test.ts
 	tests/api-resources/monitor.test.ts
