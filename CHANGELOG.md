@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.7.0...v1.8.0) (2026-12-09)
+
+
+### Features
+
+* location objects for places and hotels, place images, offer fields ([9394b99](https://github.com/parallel-web/parallel-sdk-typescript/commit/9394b99a63381f593621d89034760022cb1bc776))
+
 ## [1.7.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.6.0...v1.7.0) (2026-12-03)
 
 
