@@ -24,8 +24,10 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/shared.ts">AdvancedVerticalSearchSettings</a></code>
+- <code><a href="./src/resources/shared.ts">CoordinatesLocation</a></code>
 - <code><a href="./src/resources/shared.ts">ErrorObject</a></code>
 - <code><a href="./src/resources/shared.ts">ErrorResponse</a></code>
+- <code><a href="./src/resources/shared.ts">NamedPlaceLocation</a></code>
 - <code><a href="./src/resources/shared.ts">SourcePolicy</a></code>
 - <code><a href="./src/resources/shared.ts">Warning</a></code>
 

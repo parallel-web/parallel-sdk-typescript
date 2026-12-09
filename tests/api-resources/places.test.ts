@@ -25,7 +25,7 @@ describe('resource places', () => {
       advanced_settings: { max_results: 1 },
       client_model: 'claude-opus-4-7',
       latitude: -90,
-      location: 'Shibuya, Tokyo',
+      location: { country_code: 'US', near: '94086' },
       longitude: -180,
       max_distance_km: 1,
       max_results: 1,

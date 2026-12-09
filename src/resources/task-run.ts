@@ -139,15 +139,14 @@ export interface AutoSchema {
  */
 export interface Citation {
   /**
+   * Excerpts from the citation supporting the output. Empty when there are none.
+   */
+  excerpts: Array<string>;
+
+  /**
    * URL of the citation.
    */
   url: string;
-
-  /**
-   * Excerpts from the citation supporting the output. Only certain processors
-   * provide excerpts.
-   */
-  excerpts?: Array<string> | null;
 
   /**
    * Title of the citation.

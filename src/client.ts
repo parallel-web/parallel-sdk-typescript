@@ -365,6 +365,15 @@ export class Parallel {
   /**
    * Searches the web.
    *
+   * Comparing Parallel with another search API?
+   * [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel)
+   * maps each provider's settings to Parallel. Before you build an eval harness,
+   * read
+   * [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search),
+   * especially its
+   * [Common pitfalls](https://docs.parallel.ai/search/evaluating-search#common-pitfalls):
+   * don't send the same text as `objective` and as the only `search_queries` entry.
+   *
    * @example
    * ```ts
    * const searchResult = await client.search({
@@ -1153,8 +1162,10 @@ export declare namespace Parallel {
   export { Beta as Beta };
 
   export type AdvancedVerticalSearchSettings = API.AdvancedVerticalSearchSettings;
+  export type CoordinatesLocation = API.CoordinatesLocation;
   export type ErrorObject = API.ErrorObject;
   export type ErrorResponse = API.ErrorResponse;
+  export type NamedPlaceLocation = API.NamedPlaceLocation;
   export type SourcePolicy = API.SourcePolicy;
   export type Warning = API.Warning;
 }

@@ -2,6 +2,7 @@
 
 import { APIResource } from '../../core/resource';
 import * as ResponsesAPI from './responses';
+import * as TopLevelAPI from '../top-level';
 import { APIPromise } from '../../core/api-promise';
 import { Stream } from '../../core/streaming';
 import { RequestOptions } from '../../internal/request-options';
@@ -1788,6 +1789,11 @@ export interface ResponseCreateParamsBase {
    * tool's `server_label`.
    */
   data_sources?: ResponseCreateParams.DataSources | null;
+
+  /**
+   * Policy for live fetching web results.
+   */
+  fetch_policy?: TopLevelAPI.FetchPolicy | null;
 
   /**
    * System instructions for the model.

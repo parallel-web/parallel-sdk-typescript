@@ -131,7 +131,7 @@ export interface FlightSearchRequest {
   exclude_airlines?: Array<string>;
 
   /**
-   * Only these airlines.
+   * Only flights these airlines market or sell as a codeshare.
    */
   include_airlines?: Array<string>;
 
@@ -234,9 +234,9 @@ export interface FlightSearchResult {
   outbound: FlightLegResult;
 
   /**
-   * A page on the marketing airline's website where the itinerary can be booked: the
-   * airline's search results for this trip, or its home page when no search link is
-   * known.
+   * A page on the website of an airline that sells the itinerary: its search results
+   * for this trip, or its home page when no search link is known. With
+   * `include_airlines`, a listed airline is chosen when it sells the whole trip.
    */
   url: string;
 
@@ -360,7 +360,7 @@ export interface FlightSearchParams {
   exclude_airlines?: Array<string>;
 
   /**
-   * Only these airlines.
+   * Only flights these airlines market or sell as a codeshare.
    */
   include_airlines?: Array<string>;
 

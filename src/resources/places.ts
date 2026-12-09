@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../core/resource';
+import * as ImagesAPI from './images';
 import * as Shared from './shared';
 import * as TopLevelAPI from './top-level';
 import { APIPromise } from '../core/api-promise';
@@ -60,18 +61,19 @@ export interface PlaceSearchRequest {
   client_model?: string | null;
 
   /**
-   * Search center latitude; set with `longitude`.
+   * @deprecated Deprecated: use `location.latitude`.
    */
   latitude?: number | null;
 
   /**
-   * Where to search: a city, neighborhood, address or postal code. Set this,
-   * `latitude` and `longitude`, or both; a request with neither is rejected.
+   * Where to search: a location named in a known country, or the search center's
+   * coordinates. Set coordinates only when they are known, never estimated.
+   * Required. The string form, a place name without a country, is deprecated.
    */
-  location?: string | null;
+  location?: Shared.NamedPlaceLocation | Shared.CoordinatesLocation | string | null;
 
   /**
-   * Search center longitude; set with `latitude`.
+   * @deprecated Deprecated: use `location.longitude`.
    */
   longitude?: number | null;
 
@@ -162,6 +164,12 @@ export interface PlaceSearchResult {
   distance_km?: number | null;
 
   /**
+   * Photos of the place found on public pages, best first. Omitted when none were
+   * found.
+   */
+  images?: Array<ImagesAPI.ImageSearchResult> | null;
+
+  /**
    * Place latitude.
    */
   latitude?: number | null;
@@ -247,18 +255,19 @@ export interface PlaceSearchParams {
   client_model?: string | null;
 
   /**
-   * Search center latitude; set with `longitude`.
+   * @deprecated Deprecated: use `location.latitude`.
    */
   latitude?: number | null;
 
   /**
-   * Where to search: a city, neighborhood, address or postal code. Set this,
-   * `latitude` and `longitude`, or both; a request with neither is rejected.
+   * Where to search: a location named in a known country, or the search center's
+   * coordinates. Set coordinates only when they are known, never estimated.
+   * Required. The string form, a place name without a country, is deprecated.
    */
-  location?: string | null;
+  location?: Shared.NamedPlaceLocation | Shared.CoordinatesLocation | string | null;
 
   /**
-   * Search center longitude; set with `latitude`.
+   * @deprecated Deprecated: use `location.longitude`.
    */
   longitude?: number | null;
 

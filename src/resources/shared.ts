@@ -12,6 +12,15 @@ export interface AdvancedVerticalSearchSettings {
 }
 
 /**
+ * A known point.
+ */
+export interface CoordinatesLocation {
+  latitude: number;
+
+  longitude: number;
+}
+
+/**
  * An error message.
  */
 export interface ErrorObject {
@@ -44,6 +53,23 @@ export interface ErrorResponse {
    * Always 'error'.
    */
   type: 'error';
+}
+
+/**
+ * A location named in text, in a known country.
+ */
+export interface NamedPlaceLocation {
+  /**
+   * ISO 3166-1 alpha-2 code of the country it is in. `UK` is read as `GB`, and `XK`
+   * (Kosovo) is accepted.
+   */
+  country_code: string;
+
+  /**
+   * A city, postal code, neighborhood, street address, intersection or landmark in
+   * that country.
+   */
+  near: string;
 }
 
 /**

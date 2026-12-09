@@ -12,7 +12,7 @@ describe('resource hotels', () => {
     const responsePromise = client.hotels.search({
       check_in_date: '2019-12-27',
       check_out_date: '2019-12-27',
-      location: 'Lisbon',
+      location: { country_code: 'JP', near: 'Shinjuku, Tokyo' },
     });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
@@ -27,7 +27,7 @@ describe('resource hotels', () => {
     const response = await client.hotels.search({
       check_in_date: '2019-12-27',
       check_out_date: '2019-12-27',
-      location: 'Lisbon',
+      location: { country_code: 'JP', near: 'Shinjuku, Tokyo' },
       adults: 1,
       advanced_settings: { max_results: 1 },
       children_ages: [0],

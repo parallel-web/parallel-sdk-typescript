@@ -23,7 +23,7 @@ export class Hotels extends APIResource {
    * const hotelSearchResponse = await client.hotels.search({
    *   check_in_date: '2019-12-27',
    *   check_out_date: '2019-12-27',
-   *   location: 'Lisbon',
+   *   location: { country_code: 'JP', near: 'Shinjuku, Tokyo' },
    * });
    * ```
    */
@@ -83,9 +83,12 @@ export interface HotelSearchRequest {
   check_out_date: string;
 
   /**
-   * Where to stay: a city, neighborhood, landmark or address.
+   * Where to stay: a location named in a known country, such as a city,
+   * neighborhood, landmark, address or one hotel's name, or the coordinates to stay
+   * near. Set coordinates only when they are known, never estimated. The string
+   * form, a place name without a country, is deprecated.
    */
-  location: string;
+  location: Shared.NamedPlaceLocation | Shared.CoordinatesLocation | string;
 
   /**
    * Adult guests.
@@ -309,9 +312,12 @@ export interface HotelSearchParams {
   check_out_date: string;
 
   /**
-   * Where to stay: a city, neighborhood, landmark or address.
+   * Where to stay: a location named in a known country, such as a city,
+   * neighborhood, landmark, address or one hotel's name, or the coordinates to stay
+   * near. Set coordinates only when they are known, never estimated. The string
+   * form, a place name without a country, is deprecated.
    */
-  location: string;
+  location: Shared.NamedPlaceLocation | Shared.CoordinatesLocation | string;
 
   /**
    * Adult guests.

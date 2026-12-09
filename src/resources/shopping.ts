@@ -48,7 +48,7 @@ export interface AdvancedProductSearchSettings {
 }
 
 /**
- * Another store's page for the same product.
+ * One product at one store, linked to the store's product page.
  */
 export interface ProductOffer {
   /**
@@ -57,16 +57,55 @@ export interface ProductOffer {
   url: string;
 
   /**
+   * `in_stock`, `out_of_stock` or `preorder`, when known.
+   */
+  availability?: 'in_stock' | 'out_of_stock' | 'preorder' | null;
+
+  brand?: string | null;
+
+  /**
+   * `new`, `used` or `refurbished`, when known.
+   */
+  condition?: 'new' | 'used' | 'refurbished' | null;
+
+  /**
    * ISO 4217 code.
    */
   currency?: string | null;
+
+  /**
+   * Specifics about this offer relative to the product.
+   */
+  description?: string | null;
+
+  image_url?: string | null;
 
   /**
    * The store's name.
    */
   merchant?: string | null;
 
+  /**
+   * Price before a discount, when the product is on sale.
+   */
+  original_price?: number | null;
+
+  /**
+   * Price at the store when it was retrieved.
+   */
   price?: number | null;
+
+  /**
+   * Average rating out of 5.
+   */
+  rating?: number | null;
+
+  /**
+   * Reviews behind `rating`.
+   */
+  review_count?: number | null;
+
+  title?: string | null;
 }
 
 /**
@@ -162,7 +201,8 @@ export interface ProductSearchResponse {
 }
 
 /**
- * One product at one store, linked to the store's product page.
+ * One product at one store, and alternative variations and stores for the same
+ * product.
  */
 export interface ProductSearchResult {
   title: string;
