@@ -22,8 +22,6 @@ export class Flights extends APIResource {
    * ```ts
    * const flightSearchResponse = await client.flights.search({
    *   departure_date: '2019-12-27',
-   *   destinations: ['SEW'],
-   *   origins: ['SEW'],
    * });
    * ```
    */
@@ -84,16 +82,6 @@ export interface FlightSearchRequest {
    */
   departure_date: string;
 
-  /**
-   * Arrival airports; any of them may be used.
-   */
-  destinations: Array<string>;
-
-  /**
-   * Departure airports; any of them may be used.
-   */
-  origins: Array<string>;
-
   adults?: number;
 
   /**
@@ -124,6 +112,16 @@ export interface FlightSearchRequest {
    * Local hours, inclusive.
    */
   departure_hours?: HourWindow | null;
+
+  /**
+   * IATA airport or metro code, e.g. `SFO` or `NYC`.
+   */
+  destination?: string | null;
+
+  /**
+   * @deprecated Deprecated: use `destination`.
+   */
+  destinations?: Array<string> | null;
 
   /**
    * Never these airlines. Not combinable with include_airlines.
@@ -159,6 +157,16 @@ export interface FlightSearchRequest {
    * `advanced` (default): live fares.
    */
   mode?: 'advanced' | null;
+
+  /**
+   * IATA airport or metro code, e.g. `SFO` or `NYC`.
+   */
+  origin?: string | null;
+
+  /**
+   * @deprecated Deprecated: use `origin`.
+   */
+  origins?: Array<string> | null;
 
   /**
    * Local hours, inclusive.
@@ -313,16 +321,6 @@ export interface FlightSearchParams {
    */
   departure_date: string;
 
-  /**
-   * Arrival airports; any of them may be used.
-   */
-  destinations: Array<string>;
-
-  /**
-   * Departure airports; any of them may be used.
-   */
-  origins: Array<string>;
-
   adults?: number;
 
   /**
@@ -353,6 +351,16 @@ export interface FlightSearchParams {
    * Local hours, inclusive.
    */
   departure_hours?: HourWindow | null;
+
+  /**
+   * IATA airport or metro code, e.g. `SFO` or `NYC`.
+   */
+  destination?: string | null;
+
+  /**
+   * @deprecated Deprecated: use `destination`.
+   */
+  destinations?: Array<string> | null;
 
   /**
    * Never these airlines. Not combinable with include_airlines.
@@ -388,6 +396,16 @@ export interface FlightSearchParams {
    * `advanced` (default): live fares.
    */
   mode?: 'advanced' | null;
+
+  /**
+   * IATA airport or metro code, e.g. `SFO` or `NYC`.
+   */
+  origin?: string | null;
+
+  /**
+   * @deprecated Deprecated: use `origin`.
+   */
+  origins?: Array<string> | null;
 
   /**
    * Local hours, inclusive.

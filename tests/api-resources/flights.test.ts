@@ -9,11 +9,7 @@ const client = new Parallel({
 
 describe('resource flights', () => {
   test('search: only required params', async () => {
-    const responsePromise = client.flights.search({
-      departure_date: '2019-12-27',
-      destinations: ['SEW'],
-      origins: ['SEW'],
-    });
+    const responsePromise = client.flights.search({ departure_date: '2019-12-27' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -26,8 +22,6 @@ describe('resource flights', () => {
   test('search: required and optional params', async () => {
     const response = await client.flights.search({
       departure_date: '2019-12-27',
-      destinations: ['SEW'],
-      origins: ['SEW'],
       adults: 1,
       advanced_settings: { max_results: 1 },
       arrival_hours: { earliest: 0, latest: 0 },
@@ -36,6 +30,8 @@ describe('resource flights', () => {
       client_model: 'client_model',
       currency: 'USD',
       departure_hours: { earliest: 0, latest: 0 },
+      destination: 'SEW',
+      destinations: ['SEW'],
       exclude_airlines: ['21'],
       include_airlines: ['21'],
       infants_in_seat: 0,
@@ -44,6 +40,8 @@ describe('resource flights', () => {
       max_price: 1,
       max_stops: 0,
       mode: 'advanced',
+      origin: 'SEW',
+      origins: ['SEW'],
       return_arrival_hours: { earliest: 0, latest: 0 },
       return_date: '2019-12-27',
       return_hours: { earliest: 0, latest: 0 },

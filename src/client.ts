@@ -67,6 +67,7 @@ import {
   ImageSearchRequest,
   ImageSearchResponse,
   ImageSearchResult,
+  ImageSourcePolicy,
   Images,
 } from './resources/images';
 import {
@@ -1071,6 +1072,7 @@ export declare namespace Parallel {
     type ImageSearchRequest as ImageSearchRequest,
     type ImageSearchResponse as ImageSearchResponse,
     type ImageSearchResult as ImageSearchResult,
+    type ImageSourcePolicy as ImageSourcePolicy,
     type ImageSearchParams as ImageSearchParams,
   };
 

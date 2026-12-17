@@ -413,9 +413,12 @@ export namespace ResponseResult {
    */
   export interface Error {
     /**
-     * Error code; currently always "server_error".
+     * Why the request failed. After `server_error`, a retry can succeed. Any other
+     * code needs a change first: after `billing_error`, add credit or raise the spend
+     * limit; after `invalid_request`, change the request. `batch_expired` applies to
+     * batch items only: the batch expired before the item ran.
      */
-    code: 'server_error';
+    code: 'server_error' | 'billing_error' | 'invalid_request' | 'batch_expired';
 
     message: string;
 

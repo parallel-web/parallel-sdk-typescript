@@ -167,6 +167,12 @@ export interface ExtractResult {
   acquired_at?: string | null;
 
   /**
+   * The page the content was read from. Present only in advanced mode, when that
+   * page is not `url`.
+   */
+  final_url?: string | null;
+
+  /**
    * Full content from the URL formatted as markdown, if requested.
    */
   full_content?: string | null;
@@ -327,6 +333,14 @@ export interface ExtractParams {
    * Upper bound on total characters across excerpts from all extracted results.
    */
   max_chars_total?: number | null;
+
+  /**
+   * Extract mode. `fast` reads each page as loaded. `advanced` also interacts with
+   * the page, such as clicking, filling forms, or paginating, when needed to reach
+   * the content the objective asks for. Defaults to `fast`. See
+   * https://docs.parallel.ai/extract/modes.
+   */
+  mode?: 'fast' | 'advanced';
 
   /**
    * As in SearchRequest, a natural-language description of the underlying question

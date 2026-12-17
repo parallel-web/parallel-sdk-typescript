@@ -35,6 +35,7 @@ describe('top level methods', () => {
       },
       client_model: 'claude-opus-4-7',
       max_chars_total: 0,
+      mode: 'fast',
       objective: 'objective',
       search_queries: ['string'],
       session_id: 'session_id',

@@ -84,6 +84,7 @@ Types:
 - <code><a href="./src/resources/images.ts">ImageSearchRequest</a></code>
 - <code><a href="./src/resources/images.ts">ImageSearchResponse</a></code>
 - <code><a href="./src/resources/images.ts">ImageSearchResult</a></code>
+- <code><a href="./src/resources/images.ts">ImageSourcePolicy</a></code>
 
 Methods:
 

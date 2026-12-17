@@ -36,6 +36,7 @@ export {
   type ImageSearchRequest,
   type ImageSearchResponse,
   type ImageSearchResult,
+  type ImageSourcePolicy,
   type ImageSearchParams,
 } from './images';
 export {

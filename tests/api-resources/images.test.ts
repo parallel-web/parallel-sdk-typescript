@@ -22,7 +22,14 @@ describe('resource images', () => {
   test('search: required and optional params', async () => {
     const response = await client.images.search({
       search_queries: ['string'],
-      advanced_settings: { location: 'us', max_results: 1 },
+      advanced_settings: {
+        location: 'us',
+        max_results: 1,
+        source_policy: {
+          exclude_domains: ['reddit.com', 'youtube.com/shorts', '.ai'],
+          include_domains: ['wikipedia.org', 'docs.python.org/3', '.edu'],
+        },
+      },
       client_model: 'claude-opus-4-7',
       mode: 'fast',
       objective: 'objective',
