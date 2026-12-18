@@ -43,6 +43,8 @@ import {
 } from './resources/decisions';
 import {
   AdvancedFlightSearchSettings,
+  FlightCodeshare,
+  FlightCodeshareFare,
   FlightLayoverResult,
   FlightLegResult,
   FlightSearchParams,
@@ -1047,6 +1049,8 @@ export declare namespace Parallel {
   export {
     Flights as Flights,
     type AdvancedFlightSearchSettings as AdvancedFlightSearchSettings,
+    type FlightCodeshare as FlightCodeshare,
+    type FlightCodeshareFare as FlightCodeshareFare,
     type FlightLayoverResult as FlightLayoverResult,
     type FlightLegResult as FlightLegResult,
     type FlightSearchRequest as FlightSearchRequest,

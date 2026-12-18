@@ -13,6 +13,8 @@ export {
 export {
   Flights,
   type AdvancedFlightSearchSettings,
+  type FlightCodeshare,
+  type FlightCodeshareFare,
   type FlightLayoverResult,
   type FlightLegResult,
   type FlightSearchRequest,

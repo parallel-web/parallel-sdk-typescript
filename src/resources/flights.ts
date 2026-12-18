@@ -42,6 +42,43 @@ export interface AdvancedFlightSearchSettings {
 }
 
 /**
+ * A flight as another airline sells it.
+ */
+export interface FlightCodeshare {
+  /**
+   * The airline's name, or its IATA code when the name is not known.
+   */
+  airline: string;
+
+  /**
+   * The airline's IATA code, as `include_airlines` takes it, e.g. `S4`.
+   */
+  airline_code: string;
+
+  /**
+   * The airline's flight number for this flight, e.g. `S4 8287`, when known.
+   * `codeshare_fares` lists its fares under this number.
+   */
+  flight_number?: string | null;
+}
+
+/**
+ * The itinerary's flights as other airlines sell them, at their fare.
+ */
+export interface FlightCodeshareFare {
+  /**
+   * Marketing flight numbers, one per segment, outbound then inbound, e.g.
+   * `S4 8287`.
+   */
+  flight_numbers: Array<string>;
+
+  /**
+   * Total for all travelers, in the request's `currency`.
+   */
+  price: number;
+}
+
+/**
  * Time on the ground between two segments.
  */
 export interface FlightLayoverResult {
@@ -249,6 +286,12 @@ export interface FlightSearchResult {
   url: string;
 
   /**
+   * Fares for the same flights under other airlines' flight numbers, cheapest first,
+   * when known.
+   */
+  codeshare_fares?: Array<FlightCodeshareFare>;
+
+  /**
    * One direction of the trip.
    */
   inbound?: FlightLegResult | null;
@@ -287,6 +330,12 @@ export interface FlightSegmentResult {
   flight_number: string;
 
   aircraft?: string | null;
+
+  /**
+   * This flight as other airlines sell it (codeshares), when known. An empty list
+   * does not rule one out.
+   */
+  also_sold_as?: Array<FlightCodeshare>;
 
   /**
    * The cabin as listed.
@@ -443,6 +492,8 @@ export interface FlightSearchParams {
 export declare namespace Flights {
   export {
     type AdvancedFlightSearchSettings as AdvancedFlightSearchSettings,
+    type FlightCodeshare as FlightCodeshare,
+    type FlightCodeshareFare as FlightCodeshareFare,
     type FlightLayoverResult as FlightLayoverResult,
     type FlightLegResult as FlightLegResult,
     type FlightSearchRequest as FlightSearchRequest,

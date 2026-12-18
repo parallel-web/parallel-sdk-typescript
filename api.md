@@ -51,6 +51,8 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/flights.ts">AdvancedFlightSearchSettings</a></code>
+- <code><a href="./src/resources/flights.ts">FlightCodeshare</a></code>
+- <code><a href="./src/resources/flights.ts">FlightCodeshareFare</a></code>
 - <code><a href="./src/resources/flights.ts">FlightLayoverResult</a></code>
 - <code><a href="./src/resources/flights.ts">FlightLegResult</a></code>
 - <code><a href="./src/resources/flights.ts">FlightSearchRequest</a></code>
