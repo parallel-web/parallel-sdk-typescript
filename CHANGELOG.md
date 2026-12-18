@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.9.0...v1.10.0) (2026-12-18)
+
+
+### Features
+
+* sync OpenAPI spec (flight codeshare sellers and fares) ([8737dce](https://github.com/parallel-web/parallel-sdk-typescript/commit/8737dce46d39000fbb0928ff57e18464fbd09d63))
+
 ## [1.9.0](https://github.com/parallel-web/parallel-sdk-typescript/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 
